@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRUCE // DH101 CYBERPUNK PORTFOLIO & RESUME</title>
+  <meta name="description" content="Cyberpunk personal portfolio and professional resume dossier for Bruce - DH101 Digital Humanities and Creative Technology.">
+  <link rel="stylesheet" href="css/cyberpunk.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Scanlines & CRT Distortion Overlay -->
+  <div id="scanlines-overlay" class="scanlines"></div>
+
+  <!-- HUD STATUS TOP BAR -->
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <a href="#" class="hud-brand">
+        <div class="hud-logo-icon">B</div>
+        <div class="hud-brand-text">BRUCE <span>// DH101</span></div>
+        <span class="hud-badge-tag">NET_NODE: 0x88</span>
+      </a>
+
+      <!-- Navigation Tabs -->
+      <nav class="hud-nav" aria-label="Main Navigation">
+        <button class="nav-link active" data-target="resume-view">01 // RESUME</button>
+        <button class="nav-link" data-target="coursework-view">02 // DH101 ARCHIVES</button>
+        <button class="nav-link" data-target="terminal-view">03 // TERMINAL</button>
+      </nav>
+
+      <!-- System Controls -->
+      <div class="hud-controls">
+        <button id="btn-toggle-sound" class="hud-ctrl-btn" title="Toggle audio synthesizer sound effects">🔇 SFX: OFF</button>
+        <button id="btn-toggle-scanlines" class="hud-ctrl-btn active" title="Toggle CRT scanlines overlay">📺 CRT: ON</button>
+        <div id="live-clock" class="live-clock" title="System Local Time">--:--:-- LOC</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / DOSSIER IDENTITY BANNER -->
+  <section class="hero-dossier">
+    <div class="cyber-panel">
+      <div class="dossier-grid">
+        
+        <!-- Holographic Avatar -->
+        <div class="avatar-wrapper">
+          <div class="avatar-glitch-img">B</div>
+          <div class="avatar-scanner"></div>
+        </div>
+
+        <!-- Bio & Clearance Credentials -->
+        <div class="dossier-info">
+          <div class="dossier-tagline">
+            <span class="status-dot"></span>
+            <span>SYSTEM ONLINE // CLEARANCE: LVL 5 ROOT // CODENAME: BRUCE</span>
+          </div>
+          <h1 class="dossier-name" id="dossier-name-text">BRUCE <span>// CV</span></h1>
+          <div class="dossier-title" id="dossier-title-text">DIGITAL HUMANIST & CREATIVE TECHNOLOGIST</div>
+          
+          <div class="dossier-coords">
+            <div class="coord-item">
+              <span>✉</span>
+              <a id="dossier-email" href="mailto:bruce@example.com">bruce@example.com</a>
+            </div>
+            <div class="coord-item">
+              <span>⌨</span>
+              <a id="dossier-github" href="https://github.com/eumenes78/DH101" target="_blank" rel="noopener">GitHub: eumenes78</a>
+            </div>
+            <div class="coord-item">
+              <span>⌖</span>
+              <span id="dossier-location">Cyberspace // DH101 Node</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dossier-actions">
+          <button id="btn-print-resume" class="cyber-btn" title="Generate printable PDF/Paper Resume">
+            🖨 PRINT / EXPORT DOSSIER
+          </button>
+          <a href="#coursework" class="cyber-btn pink" onclick="document.querySelector('.nav-link[data-target=\'coursework-view\']').click();">
+            📂 DH101 COURSE ARCHIVES
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main class="main-wrapper">
+
+    <!-- ====================================================================
+         VIEW 1: RESUME & PROFESSIONAL DOSSIER
+         ==================================================================== -->
+    <section id="resume-view" class="view-section active">
+
+      <!-- Executive Summary / Mission Statement -->
+      <div class="resume-summary-box" id="dossier-summary-text">
+        Interdisciplinary technologist bridging software engineering, digital culture, and algorithmic systems. Specializing in computational humanistic inquiry, interactive web experiences, and ethical AI integration. Dedicated to engineering robust, accessible, and high-impact digital tools for research and public engagement.
+      </div>
+
+      <!-- 2-Column Resume Content -->
+      <div class="resume-grid">
+        
+        <!-- Left Column: Work Experience & Projects -->
+        <div class="resume-left-col">
+          
+          <div class="sec-header">
+            <div class="sec-title">
+              <span>// 01</span> WORK EXPERIENCE & MISSIONS
+            </div>
+            <div class="sec-code">SYS_EXP_LOG</div>
+          </div>
+          
+          <!-- Experience Timeline injected by JS -->
+          <div class="timeline" id="timeline-container">
+            <!-- Rendered dynamically from js/resume-data.js -->
+          </div>
+
+          <div class="sec-header" style="margin-top: 40px;">
+            <div class="sec-title">
+              <span>// 02</span> FEATURED PROJECTS & DEPLOYMENTS
+            </div>
+            <div class="sec-code">PROJ_MANIFEST</div>
+          </div>
+
+          <!-- Projects Grid injected by JS -->
+          <div class="projects-grid" id="projects-container">
+            <!-- Rendered dynamically from js/resume-data.js -->
+          </div>
+
+        </div>
+
+        <!-- Right Column: Skills Matrix & Education -->
+        <div class="resume-right-col">
+          
+          <div class="sec-header">
+            <div class="sec-title">
+              <span>// 03</span> CYBERWARE & SKILLS MATRIX
+            </div>
+            <div class="sec-code">SYS_CAPABILITIES</div>
+          </div>
+
+          <!-- Skills Cards injected by JS -->
+          <div class="skills-column" id="skills-container">
+            <!-- Rendered dynamically from js/resume-data.js -->
+          </div>
+
+          <div class="sec-header" style="margin-top: 40px;">
+            <div class="sec-title">
+              <span>// 04</span> EDUCATION & CREDENTIALS
+            </div>
+            <div class="sec-code">ACADEMIC_RECORD</div>
+          </div>
+
+          <!-- Education Card -->
+          <div class="cyber-card" id="education-container">
+            <!-- Rendered dynamically from js/resume-data.js -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: DH101 COURSE HUB & WORK ARCHIVES
+         ==================================================================== -->
+    <section id="coursework-view" class="view-section">
+      <div class="sec-header">
+        <div class="sec-title">
+          <span>// DH101</span> COURSEWORK ARCHIVES & TRANSMISSIONS
+        </div>
+        <div class="sec-code">ACADEMIC_CORE</div>
+      </div>
+
+      <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
+        Explore weekly making assignments, critical reflections, and ethical protocols. Click any dossier card to view and render the raw repository markdown file directly in the holographic terminal reader.
+      </p>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">ALL DOSSIERS</button>
+        <button class="filter-btn" data-filter="makes">WEEKLY MAKES (01-13)</button>
+        <button class="filter-btn" data-filter="reflections">WEEKLY REFLECTIONS (01-13)</button>
+        <button class="filter-btn" data-filter="pages">CORE PROTOCOLS & PAGES</button>
+      </div>
+
+      <!-- Course Cards Grid -->
+      <div class="course-cards-grid" id="course-cards-grid">
+        <!-- Rendered dynamically by js/main.js -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: CYBERPUNK CLI TERMINAL
+         ==================================================================== -->
+    <section id="terminal-view" class="view-section">
+      <div class="sec-header">
+        <div class="sec-title">
+          <span>// CLI</span> CYBERSYSTEM TERMINAL EMULATOR
+        </div>
+        <div class="sec-code">TTY_CONSOLE_V3</div>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-banner">
+CYBERPUNK OS v4.22.09 // DH101 DIRECT ACCESS TERMINAL
+HOST: NODE_BRUCE // PROTOCOL: SSH-DH101 // ENCRYPTION: 4096-BIT NEON
+Type <span style="color:var(--neon-yellow); font-weight:bold;">help</span> for a list of available directives. Type <span style="color:var(--neon-cyan); font-weight:bold;">resume</span>, <span style="color:var(--neon-cyan); font-weight:bold;">skills</span>, or <span style="color:var(--neon-cyan); font-weight:bold;">dh101</span> to query records.
+        </div>
+        <div class="terminal-log" id="term-log">
+          <div class="terminal-line">SYSTEM INITIALIZATION COMPLETE. All memory blocks active.</div>
+          <div class="terminal-line highlight">Ready for input. Enter command:</div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="terminal-prompt">user@dh101:~$</span>
+          <input type="text" id="term-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help' and press Enter...">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HOLOGRAPHIC MARKDOWN READER MODAL -->
+  <div id="markdown-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="cyber-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span style="color:var(--neon-cyan);">[ ARCHIVE_VIEWER ]</span>
+          <span class="modal-title" id="modal-title-text">Document Title</span>
+        </div>
+        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">CLOSE ✕</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Markdown content rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CYBER FOOTER -->
+  <footer class="cyber-footer">
+    <div class="footer-inner">
+      <div>
+        <span>BRUCE // DH101 PORTFOLIO & RESUME DOSSIER</span> &bull; <span>CYBERPUNK HUD INTERFACE</span>
+      </div>
+      <div class="footer-links">
+        <a href="#resume" onclick="document.querySelector('.nav-link[data-target=\'resume-view\']').click();">Resume</a>
+        <a href="#coursework" onclick="document.querySelector('.nav-link[data-target=\'coursework-view\']').click();">Coursework</a>
+        <a href="#terminal" onclick="document.querySelector('.nav-link[data-target=\'terminal-view\']').click();">Terminal</a>
+        <a href="https://github.com/eumenes78/DH101" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/resume-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
