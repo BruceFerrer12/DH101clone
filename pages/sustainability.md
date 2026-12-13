@@ -1,3 +1,5 @@
 # Sustainability & Ethics
 
 Reflect on environmental and ethical implications of AI.
+
+The environment and ethical implications of AI are incredibly difficult to discuss. Every day people use AI and it gives companies the idea that AI is something that needs to progress more and more. Because of that the negative effects of AI become worse and worse since water, electricity, and air quality continues to worsen because of data centers and the continuous development for AI. THe ethical implications have to deal things like plagirsm since a lot of people complete work with AI, and sinc ethe AI get thier references from other people work it tends to lead to complications of people stealing work indirectly using AI. Ultimately, AI has many benefists but also has a lot of drawbacks that are almost never answered about.

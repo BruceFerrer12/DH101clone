@@ -1,19 +1,16 @@
 # Week 8 – Networks of Knowledge & Power
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+[Open the Kumu map](https://embed.kumu.io/9249a504c73a24cfbf6a92290c2b8d4e#untitled-map)
 
-## Process Notes
-How did you make this?
-What tools did you use?
-What decisions did you make?
+## Network Analysis
+The node with the most connections is the Data center. So much goes into making a data center and so many other things come out of it in return. Things like AI servers, electricity, cooling machines, cloud computing, AI services, etc. They are an absolute necessity since it is all completely required to run, maintain, and train an AI that is eventually released to the public. Without data centers so many things nowadays would be completely different and not function the way they are intended to be. There are several different mini clusters, like NVIDIA, TSMC Foundry, chipmaking equipment since they are all components that are found frequently among many different models and brands of AI, they all create hardware that is involved with the creation of AI and usually serve more than a singular purpose. There are other even smaller clusters around brands of AI developers like OpenAI, Amazon, Google, and others that focus a lot on training AI, buying and supplying AI servers with the intent of pushing the development of their AI by 10 fold. The thing I found most interesting however is how intricate, interwoven, and connected almost all of the nodes were for the development of AI, so many tiny pieces became larger pieces which led to a mini cluster of multiple items and finally led to something huge like AI servers or data centers. Ultimately it’s incredibly interesting how complicated this system has become altogether. The map doesn’t focus on a lot of the negatives that are involved with the designs of AI, it excludes things like factory workers, the electronic waste, and the many environmental effects. It also doesn't show the amount of time and money that is involved with the creation of AI.
 
-## Reflection
-Respond to this week’s reflection prompt in 200–300 words.
+## My Artist Statement
+My map shows off exactly how much power is involved with creating AI. Most people think of AI as something stored in the web and something that is created, trained, and maintained entirely through the web. But in reality almost all of AI is developed through actual hardware and is required to be stored in data centers so they don’t break. The people more presently shown are the people who want their names attached to projects through large sums of money. There are huge companies like Google, Anthropic, Amazon, NVIDIA, etc. that are willing to spend billions of dollars on singular AI models since AI is shown as the next big thing of the future. The people not shown for AI’s creation are the millions of workers who work on the daily to create the AI’s and their models. People tend to focus a lot more on the big names of the people supplying the resources and money but not the actual workers who put in the time and effort to create and test new AI models on a yearly basis. If I had included my all of the negative things that are the outcome of AI it might’ve shown a new light of AI that involves people who are being negatively effected, either by working to the bone on it, forced to deal with all the electricity problems or the environment that is suffering from all the physical energy that is occurring because of all these AIs
 
 ## Attribution & AI Use
-- Tools used:
-- AI prompts (summary):
-- What AI generated:
-- What you changed or decided:
+- Tools used: Kumu
+
+## Reflection
+Read the Week 8 reflection [Here](coursework.html?file=reflections%2Fweek08.md).

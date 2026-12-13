@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A standalone DH101 weekly make or reflection archive entry.">
+  <title>DH101 // COURSEWORK ARCHIVE</title>
+  <link rel="stylesheet" href="css/cyberpunk.css">
+</head>
+<body>
+  <main id="password-gate" class="password-gate" aria-labelledby="password-gate-title">
+    <div class="password-gate-panel">
+      <div class="password-gate-status">
+        <span class="status-dot"></span>
+        <span>DH101 // ACCESS REQUIRED</span>
+      </div>
+      <h1 id="password-gate-title">PORTAL LOCKED</h1>
+      <form id="password-gate-form">
+        <label class="password-gate-label" for="site-password">ENTER ACCESS PASSWORD</label>
+        <div class="password-gate-input-row">
+          <input
+            id="site-password"
+            class="password-gate-input"
+            type="text"
+            autocomplete="off"
+            autofocus
+            required
+            aria-describedby="password-hint password-error"
+          >
+          <button class="password-gate-button" type="submit">ENTER</button>
+        </div>
+        <p id="password-hint" class="password-gate-hint">Hint: The focus of our class this entire semester.</p>
+        <p id="password-error" class="password-gate-error" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-content" hidden>
+    <header class="archive-entry-header">
+      <a class="archive-entry-back" href="index.html">← BACK TO HOME</a>
+      <span class="archive-entry-brand">BRUCE // DH101</span>
+    </header>
+
+    <main class="archive-entry-main">
+      <div id="archive-entry-type" class="archive-entry-type">DH101 // ARCHIVE</div>
+      <h1 id="archive-entry-title" class="archive-entry-title">Loading entry...</h1>
+
+      <section id="ngram-artifact" class="ngram-artifact" aria-labelledby="ngram-artifact-title" hidden>
+        <div class="ngram-artifact-heading">
+          <h2 id="ngram-artifact-title">Interactive Artifact: Google Books Ngram Viewer</h2>
+          <p>Search words or phrases in the embedded viewer. Compare terms, change the year range and corpus, and explore the graph using Google's controls.</p>
+        </div>
+        <iframe
+          id="ngram-viewer"
+          class="ngram-viewer"
+          title="Interactive Google Books Ngram Viewer"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="ngram-attribution">
+          The graph uses frequencies from the selected Google Books corpus.
+          <a id="ngram-open-link" href="https://books.google.com/ngrams/" target="_blank" rel="noopener">Open Ngram Viewer in a new tab ↗</a>
+        </p>
+      </section>
+
+      <section id="canva-artifact" class="canva-artifact" aria-labelledby="canva-artifact-title" hidden>
+        <div class="canva-artifact-heading">
+          <h2 id="canva-artifact-title">Interactive Artifact: Week 4 Comic Slideshow</h2>
+          <p>Use Canva's Previous page and Next page controls to move through all six pages of the comic.</p>
+        </div>
+        <iframe
+          id="canva-slideshow"
+          class="canva-slideshow"
+          title="Week 4 comic slideshow with six pages"
+          loading="lazy"
+          allow="fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <p class="canva-attribution">
+          <a href="https://canva.link/3gl9pvtez4a6n74" target="_blank" rel="noopener">Open the Canva comic in a new tab ↗</a>
+        </p>
+      </section>
+
+      <section id="voyant-artifact" class="voyant-artifact" aria-labelledby="voyant-artifact-title" hidden>
+        <div class="voyant-artifact-heading">
+          <h2 id="voyant-artifact-title">Interactive Artifact: Voyant Tools</h2>
+          <p>Explore Edgar Allan Poe's story with Voyant's interactive text-analysis tools. Scroll horizontally to move between the tools.</p>
+        </div>
+        <div class="voyant-viewer-scroll" role="region" aria-label="Scrollable Voyant Tools workspace" tabindex="0">
+          <iframe
+            id="voyant-viewer"
+            class="voyant-viewer"
+            title="Interactive Voyant Tools analysis of The Cask of Amontillado"
+            loading="lazy"
+            allow="fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="voyant-attribution">
+          <a id="voyant-open-link" href="https://voyant-tools.org/" target="_blank" rel="noopener">Open Voyant Tools in a new tab ↗</a>
+        </p>
+      </section>
+
+      <section id="week07-map-artifact" class="week07-map-artifact" aria-labelledby="week07-map-title" hidden>
+        <div class="week07-map-heading">
+          <h2 id="week07-map-title">Interactive Artifact: Mapping AI Worlds</h2>
+          <p>Drag to pan and use the zoom controls to explore. Panning is bounded to the world so the map cannot drift into blank space.</p>
+        </div>
+        <p id="week07-map-status" class="week07-map-status" role="status">Loading the interactive map...</p>
+        <div
+          id="week07-map-viewer"
+          class="week07-map-viewer"
+          role="region"
+          aria-label="Interactive map of AI infrastructure around the world"
+          tabindex="0"
+        ></div>
+        <p class="week07-map-attribution">
+          Location data from Google My Maps. Map tiles © OpenStreetMap contributors.
+          <a id="week07-map-open-link" href="https://www.google.com/maps/" target="_blank" rel="noopener">Open the map in Google My Maps ↗</a>
+        </p>
+      </section>
+
+      <section id="week08-kumu-artifact" class="week08-kumu-artifact" aria-labelledby="week08-kumu-title" hidden>
+        <div class="week08-kumu-heading">
+          <h2 id="week08-kumu-title">Interactive Artifact: AI Networks of Knowledge &amp; Power</h2>
+          <p>This embedded Kumu map is view-only. Pan the canvas and use the +/− controls to zoom; moving nodes requires edit access in Kumu.</p>
+        </div>
+        <div class="week08-kumu-frame">
+          <iframe
+            id="week08-kumu-viewer"
+            class="week08-kumu-viewer"
+            title="Interactive Kumu network map of AI infrastructure and power"
+            loading="lazy"
+            allow="fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="week08-kumu-attribution">
+          <a id="week08-kumu-open-link" href="https://embed.kumu.io/" target="_blank" rel="noopener">Open the view-only Kumu map in a new tab ↗</a>
+        </p>
+      </section>
+
+      <article id="archive-entry-content" class="archive-entry-content" aria-live="polite">
+        <p id="archive-entry-status" role="status">Loading archive entry...</p>
+      </article>
+    </main>
+
+    <footer class="archive-entry-footer">BRUCE // DH101 COURSE ARCHIVE</footer>
+  </div>
+
+  <script src="js/markdown.js"></script>
+  <script src="js/password-gate.js"></script>
+  <script src="js/coursework-page.js"></script>
+</body>
+</html>

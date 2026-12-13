@@ -100,36 +100,40 @@
     }
   }
 
+  function setActiveCourseFilter(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+    });
+  }
+
+  function switchView(targetViewId) {
+    document.querySelectorAll('.view-section').forEach(view => {
+      view.classList.toggle('active', view.id === targetViewId);
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('data-target') === targetViewId);
+    });
+
+    if (targetViewId === 'resume-view') {
+      animateSkillBars();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navigateToCoursework(filter) {
+    switchView('coursework-view');
+    setActiveCourseFilter(filter);
+    renderCoursework(filter);
+    if (history.pushState) {
+      history.pushState(null, null, '#' + filter);
+    }
+  }
+
   // --- NAVIGATION & VIEW ROUTER ---
   function setupNavigation() {
     const navLinks = document.querySelectorAll('.nav-link');
-    const views = document.querySelectorAll('.view-section');
-
-    function switchView(targetViewId) {
-      views.forEach(v => {
-        if (v.id === targetViewId) {
-          v.classList.add('active');
-        } else {
-          v.classList.remove('active');
-        }
-      });
-
-      navLinks.forEach(link => {
-        if (link.getAttribute('data-target') === targetViewId) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      });
-
-      // Animate skill bars when switching to resume
-      if (targetViewId === 'resume-view') {
-        animateSkillBars();
-      }
-
-      // Scroll to top of view smoothly
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
     navLinks.forEach(link => {
       link.addEventListener('click', (e) => {
@@ -137,27 +141,48 @@
         playTabSound();
         const target = link.getAttribute('data-target');
         switchView(target);
+        if (target === 'coursework-view') {
+          setActiveCourseFilter('all');
+          renderCoursework('all');
+        }
         if (history.pushState) {
           history.pushState(null, null, '#' + target.replace('-view', ''));
         }
       });
     });
 
-    // Handle hash on load
-    const hash = window.location.hash.replace('#', '');
-    if (hash === 'coursework' || hash === 'makes' || hash === 'reflections') {
+    function showRouteFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'makes' || hash === 'reflections' || hash === 'pages') {
       switchView('coursework-view');
-    } else if (hash === 'terminal') {
-      switchView('terminal-view');
-    } else {
-      switchView('resume-view');
+      setActiveCourseFilter(hash);
+      renderCoursework(hash);
+      } else if (hash === 'coursework') {
+      switchView('coursework-view');
+      setActiveCourseFilter('all');
+      renderCoursework('all');
+      } else if (hash === 'resume' || hash === 'terminal') {
+      switchView(hash + '-view');
+      } else {
+      switchView('home-view');
+      }
     }
+
+    window.addEventListener('popstate', showRouteFromHash);
+    showRouteFromHash();
   }
 
   // --- RESUME RENDERING ---
   function renderResume() {
     const data = window.RESUME_DATA;
-    if (!data) return;
+    if (!data) {
+      const fallback = '<p>Interactive resume details are unavailable. <a href="pages/resume.md">Open the resume document</a>.</p>';
+      ['timeline-container', 'projects-container', 'skills-container', 'education-container'].forEach(id => {
+        const container = document.getElementById(id);
+        if (container) container.innerHTML = fallback;
+      });
+      return;
+    }
 
     // Profile Details
     const nameEl = document.getElementById('dossier-name-text');
@@ -330,6 +355,7 @@
     { type: 'page', week: 'PG', title: 'Accessibility Protocol', file: 'pages/accessibility.md', subtitle: 'Universal Design Commitment' },
     { type: 'page', week: 'PG', title: 'Sustainability', file: 'pages/sustainability.md', subtitle: 'Green Computing Principles' },
     { type: 'page', week: 'PG', title: 'Markdown Guide', file: 'pages/markdown-guide.md', subtitle: 'Formatting Standards' },
+    { type: 'page', week: 'PG', title: 'Resume Dossier', file: 'pages/resume.md', subtitle: 'Professional Profile' },
     { type: 'page', week: 'LOG', title: 'AI Exploration Log', file: 'ai-log/template-ai-log.md', subtitle: 'Interaction Records' }
   ];
 
@@ -348,8 +374,13 @@
     grid.innerHTML = filtered.map(item => {
       const typeLabel = item.type === 'make' ? 'MAKE' : item.type === 'reflection' ? 'REFLECTION' : 'PROTOCOL';
       const weekLabel = item.week === 'PG' || item.week === 'LOG' ? item.week : `WEEK ${item.week}`;
+      const isWeeklyEntry = item.type === 'make' || item.type === 'reflection';
+      const cardTag = isWeeklyEntry ? 'a' : 'div';
+      const cardAttributes = isWeeklyEntry
+        ? `href="coursework.html?file=${encodeURIComponent(item.file)}"`
+        : `data-file="${escapeHtml(item.file)}" data-title="${escapeHtml(item.title)}"`;
       return `
-        <div class="course-card" data-file="${escapeHtml(item.file)}" data-title="${escapeHtml(item.title)}">
+        <${cardTag} class="course-card" ${cardAttributes}>
           <div>
             <div class="card-week-badge">// ${typeLabel} // ${weekLabel}</div>
             <div class="card-title">${escapeHtml(item.title)}</div>
@@ -358,12 +389,12 @@
             <span>${escapeHtml(item.subtitle)}</span>
             <span class="card-action">OPEN ↗</span>
           </div>
-        </div>
+        </${cardTag}>
       `;
     }).join('');
 
-    // Attach click listeners to open markdown modal
-    grid.querySelectorAll('.course-card').forEach(card => {
+    // Core pages remain in the modal; weekly makes and reflections have standalone pages.
+    grid.querySelectorAll('.course-card[data-file]').forEach(card => {
       card.addEventListener('click', () => {
         playClickSound();
         const file = card.getAttribute('data-file');
@@ -378,11 +409,94 @@
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         playClickSound();
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         const filter = btn.getAttribute('data-filter');
+        setActiveCourseFilter(filter);
         renderCoursework(filter);
+        if (history.pushState) {
+          history.pushState(null, null, '#' + (filter === 'all' ? 'coursework' : filter));
+        }
       });
+    });
+  }
+
+  function setupArchiveBranches() {
+    document.querySelectorAll('.archive-branch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playClickSound();
+        navigateToCoursework(btn.getAttribute('data-filter'));
+      });
+    });
+
+    document.querySelectorAll('.home-feature-card').forEach(button => {
+      button.addEventListener('click', () => {
+        playClickSound();
+        openMarkdownModal(button.dataset.homePageFile, button.dataset.homePageTitle);
+      });
+    });
+  }
+
+  function renderHomeWeekSliders() {
+    ['make', 'reflection'].forEach(type => {
+      const slider = document.querySelector(`[data-week-slider="${type}"]`);
+      const items = COURSE_ITEMS.filter(item => item.type === type);
+      if (!slider || items.length === 0) {
+        console.error(`Unable to render the home ${type} slider.`);
+        return;
+      }
+
+      const range = slider.querySelector('.home-week-slider-range');
+      const nodes = slider.querySelector('.home-week-slider-nodes');
+      const preview = slider.querySelector('.home-week-preview');
+      if (!range || !nodes || !preview) {
+        console.error(`The home ${type} slider is missing a required element.`);
+        return;
+      }
+
+      range.min = '0';
+      range.max = String(items.length - 1);
+      range.value = '0';
+      nodes.innerHTML = items.map((item, index) => `
+        <a
+          class="home-week-node${index === 0 ? ' is-current' : ''}"
+          href="coursework.html?file=${encodeURIComponent(item.file)}"
+          aria-label="Open Week ${Number(item.week)} ${type}"
+          ${index === 0 ? 'aria-current="step"' : ''}
+        >
+          <span class="home-week-node-dot" aria-hidden="true"></span>
+          <span class="home-week-node-label">${Number(item.week)}</span>
+        </a>
+      `).join('');
+      const nodeLinks = Array.from(nodes.querySelectorAll('.home-week-node'));
+      function selectWeek(index) {
+        const selectedIndex = Math.max(0, Math.min(items.length - 1, index));
+        const item = items[selectedIndex];
+        const label = type === 'make' ? 'MAKE' : 'REFLECTION';
+        range.value = String(selectedIndex);
+        range.setAttribute('aria-valuetext', `Week ${Number(item.week)} ${label.toLowerCase()}`);
+
+        nodeLinks.forEach((node, nodeIndex) => {
+          node.classList.toggle('is-current', nodeIndex === selectedIndex);
+          if (nodeIndex === selectedIndex) {
+            node.setAttribute('aria-current', 'step');
+          } else {
+            node.removeAttribute('aria-current');
+          }
+        });
+
+        preview.innerHTML = `
+          <div class="home-week-preview-copy">
+            <span class="home-week-preview-week">// ${label} // WEEK ${item.week}</span>
+            <h4>${escapeHtml(item.title)}</h4>
+            <p>${escapeHtml(item.subtitle)}</p>
+          </div>
+          <a class="home-week-preview-link" href="coursework.html?file=${encodeURIComponent(item.file)}">
+            OPEN ${label} <span aria-hidden="true">↗</span>
+          </a>
+        `;
+      }
+
+      range.addEventListener('input', () => selectWeek(Number(range.value)));
+      selectWeek(0);
     });
   }
 
@@ -662,13 +776,49 @@ TRANSMISSION CHANNELS:
       .replace(/'/g, '&#039;');
   }
 
+  function setupPasswordGate() {
+    const form = document.getElementById('password-gate-form');
+    const passwordInput = document.getElementById('site-password');
+    const passwordError = document.getElementById('password-error');
+    const passwordGate = document.getElementById('password-gate');
+    const siteContent = document.getElementById('site-content');
+    const acceptedPasswords = new Set([
+      'AI',
+      'Ai',
+      'ai',
+      'Artificial intelligence',
+      'ARTIFICIAL INTELLIGENCE',
+      'artificial Intelligence',
+      'artificial intellegence'
+    ]);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (!acceptedPasswords.has(passwordInput.value)) {
+        passwordError.textContent = 'ACCESS DENIED // PASSWORD NOT RECOGNIZED';
+        passwordInput.setAttribute('aria-invalid', 'true');
+        passwordInput.focus();
+        return;
+      }
+
+      passwordError.textContent = '';
+      passwordInput.removeAttribute('aria-invalid');
+      passwordGate.hidden = true;
+      siteContent.hidden = false;
+    });
+  }
+
   // --- INITIALIZATION ---
   document.addEventListener('DOMContentLoaded', () => {
+    setupPasswordGate();
     setupControls();
-    setupNavigation();
     renderResume();
     renderCoursework('all');
+    renderHomeWeekSliders();
+    setupNavigation();
     setupFilterButtons();
+    setupArchiveBranches();
     setupModal();
     setupTerminal();
 

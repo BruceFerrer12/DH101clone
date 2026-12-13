@@ -6,10 +6,9 @@ Welcome to my digital repository for **DH101 (Digital Humanities 101)**. This pr
 
 ## ⚡ Live Website & Portfolio
 
-Launch the portal by opening [index.html](index.html) in any modern web browser or deploying to GitHub Pages:
+Run the site through a local static server or deploy it to GitHub Pages. For example, from the repository root run `python -m http.server 8000`, then open `http://localhost:8000`. Directly opening `index.html` may prevent the browser from loading archive Markdown files. The home screen branches into the makes, reflections, and pages archives:
 - **`index.html`**: Main interactive Cyberpunk HUD portal
 - **`css/cyberpunk.css`**: Neon styling, chamfered cards, CRT scanlines, and print stylesheet
-- **`js/resume-data.js`**: Structured resume data (experience, skills, education, projects)
 - **`js/main.js`**: Web Audio synthesizer, terminal CLI engine, and markdown renderer
 - **`pages/resume.md`**: Markdown version of the resume dossier
 
@@ -31,19 +30,20 @@ Launch the portal by opening [index.html](index.html) in any modern web browser 
    - **Print / PDF Export**: Built-in `@media print` stylesheet formatted for clean, recruiter-friendly paper/PDF resumes.
 
 3. **DH101 Course Archives**:
-   - Browse weekly makes (`makes/week01.md` through `week13.md`).
+   - Browse the available weekly makes in `makes/` (Week 2's source file is not present in this repository).
    - Browse weekly reflections (`reflections/week01.md` through `week13.md`).
-   - Built-in holographic Markdown reader modal that dynamically renders course files without leaving the page.
+   - Choose Makes, Reflections, or Pages from the home screen to open that collection.
+   - Weekly makes and reflections open as standalone archive pages; core pages use the built-in holographic Markdown reader.
+   - Week 1 features an embedded, interactive Google Books Ngram Viewer followed by the project notes.
 
 4. **Terminal CLI Emulator**:
    - Type commands like `help`, `resume`, `skills`, `experience`, `education`, `contact`, `dh101`, and `matrix`.
+
+5. **Password Gate**:
+   - Prompts visitors for the class-focus password before showing the portfolio. This is a client-side gate, not secure authentication for private content.
 
 ---
 
 ## 🛠 Customizing Your Resume
 
-To update your resume information, simply edit [`js/resume-data.js`](js/resume-data.js). You can update:
-- Your name, title, contact email, and social profiles.
-- Work experience items and bullet points.
-- Skill proficiencies and percentage levels.
-- Academic institutions, degrees, and project links.
+The resume document is maintained in [`pages/resume.md`](pages/resume.md). The interactive resume panels require structured resume data; if that data is unavailable, the page links directly to the markdown dossier.

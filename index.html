@@ -10,6 +10,34 @@
 </head>
 <body>
 
+  <main id="password-gate" class="password-gate" aria-labelledby="password-gate-title">
+    <div class="password-gate-panel">
+      <div class="password-gate-status">
+        <span class="status-dot"></span>
+        <span>DH101 // ACCESS REQUIRED</span>
+      </div>
+      <h1 id="password-gate-title">PORTAL LOCKED</h1>
+      <form id="password-gate-form">
+        <label class="password-gate-label" for="site-password">ENTER ACCESS PASSWORD</label>
+        <div class="password-gate-input-row">
+          <input
+            id="site-password"
+            class="password-gate-input"
+            type="text"
+            autocomplete="off"
+            autofocus
+            required
+            aria-describedby="password-hint password-error"
+          >
+          <button class="password-gate-button" type="submit">ENTER</button>
+        </div>
+        <p id="password-hint" class="password-gate-hint">Hint: The focus of our class this entire semester.</p>
+        <p id="password-error" class="password-gate-error" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-content" hidden>
   <!-- Scanlines & CRT Distortion Overlay -->
   <div id="scanlines-overlay" class="scanlines"></div>
 
@@ -24,9 +52,10 @@
 
       <!-- Navigation Tabs -->
       <nav class="hud-nav" aria-label="Main Navigation">
-        <button class="nav-link active" data-target="resume-view">01 // RESUME</button>
+        <button class="nav-link active" data-target="home-view">01 // HOME</button>
         <button class="nav-link" data-target="coursework-view">02 // DH101 ARCHIVES</button>
-        <button class="nav-link" data-target="terminal-view">03 // TERMINAL</button>
+        <button class="nav-link" data-target="resume-view">03 // RESUME</button>
+        <button class="nav-link" data-target="terminal-view">04 // TERMINAL</button>
       </nav>
 
       <!-- System Controls -->
@@ -55,33 +84,22 @@
             <span class="status-dot"></span>
             <span>SYSTEM ONLINE // CLEARANCE: LVL 5 ROOT // CODENAME: BRUCE</span>
           </div>
-          <h1 class="dossier-name" id="dossier-name-text">BRUCE <span>// CV</span></h1>
-          <div class="dossier-title" id="dossier-title-text">DIGITAL HUMANIST & CREATIVE TECHNOLOGIST</div>
+          <h1 class="dossier-name" id="dossier-name-text">Bruce Ferrer <span>// CV</span></h1>
           
           <div class="dossier-coords">
             <div class="coord-item">
               <span>✉</span>
-              <a id="dossier-email" href="mailto:bruce@example.com">bruce@example.com</a>
-            </div>
-            <div class="coord-item">
-              <span>⌨</span>
-              <a id="dossier-github" href="https://github.com/eumenes78/DH101" target="_blank" rel="noopener">GitHub: eumenes78</a>
+              <a id="dossier-email" href="mailto:ferrer_b1@denison.edu">ferrer_b1@denison.edu</a>
             </div>
             <div class="coord-item">
               <span>⌖</span>
               <span id="dossier-location">Cyberspace // DH101 Node</span>
             </div>
           </div>
-        </div>
-
-        <!-- Quick Actions -->
-        <div class="dossier-actions">
-          <button id="btn-print-resume" class="cyber-btn" title="Generate printable PDF/Paper Resume">
-            🖨 PRINT / EXPORT DOSSIER
-          </button>
-          <a href="#coursework" class="cyber-btn pink" onclick="document.querySelector('.nav-link[data-target=\'coursework-view\']').click();">
-            📂 DH101 COURSE ARCHIVES
-          </a>
+          <nav class="home-skip-links" aria-label="Skip to weekly coursework">
+            <a class="home-skip-link" href="#home-reflections">Skip to Reflections</a>
+            <a class="home-skip-link" href="#home-makes">Skip to Weekly Makes</a>
+          </nav>
         </div>
 
       </div>
@@ -92,9 +110,71 @@
   <main class="main-wrapper">
 
     <!-- ====================================================================
+         HOME: THREE-WAY COURSE ARCHIVE EXPLORER
+         ==================================================================== -->
+    <section id="home-view" class="view-section active">
+      <button type="button" class="home-feature-card" data-home-page-file="pages/about.md" data-home-page-title="About Me">
+        <span class="home-feature-copy">
+          <span class="home-feature-eyebrow">// PROFILE // PAGE</span>
+          <span class="home-feature-title">ABOUT ME</span>
+          <span class="home-feature-description">Bio &amp; Research Interests</span>
+        </span>
+        <span class="home-feature-action">OPEN ABOUT ME <span aria-hidden="true">↗</span></span>
+      </button>
+      <button type="button" class="home-feature-card" data-home-page-file="pages/how-i-use-ai.md" data-home-page-title="How I Use AI">
+        <span class="home-feature-copy">
+          <span class="home-feature-eyebrow">// ETHICAL PRACTICE // PAGE</span>
+          <span class="home-feature-title">HOW I USE AI</span>
+          <span class="home-feature-description">Ethical AI Manifesto</span>
+        </span>
+        <span class="home-feature-action">OPEN HOW I USE AI <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="home-week-sliders">
+        <section class="home-week-slider" id="home-reflections" data-week-slider="reflection" aria-labelledby="home-reflections-title">
+          <div class="home-week-slider-heading">
+            <span class="home-week-slider-count">13 ENTRIES // WEEKS 01–13</span>
+            <h3 id="home-reflections-title">REFLECTIONS</h3>
+          </div>
+          <div class="home-week-slider-control">
+            <input id="home-reflections-range" class="home-week-slider-range" type="range" min="0" max="12" step="1" value="0" aria-label="Select a weekly reflection">
+            <nav class="home-week-slider-nodes" aria-label="Direct links to weekly reflections"></nav>
+          </div>
+          <div class="home-week-preview" aria-live="polite"></div>
+        </section>
+        <button type="button" class="home-feature-card" data-home-page-file="pages/accessibility.md" data-home-page-title="Accessibility Protocol">
+          <span class="home-feature-copy">
+            <span class="home-feature-eyebrow">// INCLUSION // PAGE</span>
+            <span class="home-feature-title">ACCESSIBILITY</span>
+            <span class="home-feature-description">Universal Design Commitment</span>
+          </span>
+          <span class="home-feature-action">OPEN ACCESSIBILITY <span aria-hidden="true">↗</span></span>
+        </button>
+        <button type="button" class="home-feature-card" data-home-page-file="pages/sustainability.md" data-home-page-title="Sustainability">
+          <span class="home-feature-copy">
+            <span class="home-feature-eyebrow">// SUSTAINABILITY // PAGE</span>
+            <span class="home-feature-title">SUSTAINABILITY</span>
+            <span class="home-feature-description">Green Computing Principles</span>
+          </span>
+          <span class="home-feature-action">OPEN SUSTAINABILITY <span aria-hidden="true">↗</span></span>
+        </button>
+        <section class="home-week-slider" id="home-makes" data-week-slider="make" aria-labelledby="home-makes-title">
+          <div class="home-week-slider-heading">
+            <span class="home-week-slider-count">12 ENTRIES // WEEK 02 SKIPPED</span>
+            <h3 id="home-makes-title">WEEKLY MAKES</h3>
+          </div>
+          <div class="home-week-slider-control">
+            <input id="home-makes-range" class="home-week-slider-range" type="range" min="0" max="11" step="1" value="0" aria-label="Select a weekly make">
+            <nav class="home-week-slider-nodes" aria-label="Direct links to weekly makes"></nav>
+          </div>
+          <div class="home-week-preview" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          VIEW 1: RESUME & PROFESSIONAL DOSSIER
          ==================================================================== -->
-    <section id="resume-view" class="view-section active">
+    <section id="resume-view" class="view-section">
 
       <!-- Executive Summary / Mission Statement -->
       <div class="resume-summary-box" id="dossier-summary-text">
@@ -115,9 +195,7 @@
           </div>
           
           <!-- Experience Timeline injected by JS -->
-          <div class="timeline" id="timeline-container">
-            <!-- Rendered dynamically from js/resume-data.js -->
-          </div>
+          <div class="timeline" id="timeline-container"></div>
 
           <div class="sec-header" style="margin-top: 40px;">
             <div class="sec-title">
@@ -127,9 +205,7 @@
           </div>
 
           <!-- Projects Grid injected by JS -->
-          <div class="projects-grid" id="projects-container">
-            <!-- Rendered dynamically from js/resume-data.js -->
-          </div>
+          <div class="projects-grid" id="projects-container"></div>
 
         </div>
 
@@ -144,9 +220,7 @@
           </div>
 
           <!-- Skills Cards injected by JS -->
-          <div class="skills-column" id="skills-container">
-            <!-- Rendered dynamically from js/resume-data.js -->
-          </div>
+          <div class="skills-column" id="skills-container"></div>
 
           <div class="sec-header" style="margin-top: 40px;">
             <div class="sec-title">
@@ -156,9 +230,7 @@
           </div>
 
           <!-- Education Card -->
-          <div class="cyber-card" id="education-container">
-            <!-- Rendered dynamically from js/resume-data.js -->
-          </div>
+          <div class="cyber-card" id="education-container"></div>
 
         </div>
 
@@ -177,13 +249,13 @@
       </div>
 
       <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
-        Explore weekly making assignments, critical reflections, and ethical protocols. Click any dossier card to view and render the raw repository markdown file directly in the holographic terminal reader.
+        Explore weekly making assignments, critical reflections, and ethical protocols. Weekly entries open as dedicated pages; core protocols open in the holographic reader.
       </p>
 
       <!-- Filter Tabs -->
       <div class="filter-tabs">
         <button class="filter-btn active" data-filter="all">ALL DOSSIERS</button>
-        <button class="filter-btn" data-filter="makes">WEEKLY MAKES (01-13)</button>
+        <button class="filter-btn" data-filter="makes">WEEKLY MAKES (12 AVAILABLE)</button>
         <button class="filter-btn" data-filter="reflections">WEEKLY REFLECTIONS (01-13)</button>
         <button class="filter-btn" data-filter="pages">CORE PROTOCOLS & PAGES</button>
       </div>
@@ -254,9 +326,11 @@ Type <span style="color:var(--neon-yellow); font-weight:bold;">help</span> for a
       </div>
     </div>
   </footer>
+  </div>
 
   <!-- Scripts -->
-  <script src="js/resume-data.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/password-gate.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

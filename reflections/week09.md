@@ -3,3 +3,5 @@
 # Week 9 Reflection
 
 Reflect 9: What is creativity when AI can generate endlessly? Where is the human in generative work?
+
+Creatizivity is more than just making something original. It involves the process of having ideas, decisions making, and putting meaning in your own owkr. AI is able to generate endless images, sotries, and ideas but the lack the same values of man made things that people put actual effort in. Showing how man made creativity is still supirious than AI made work. Humans can generate their workk through creating prompts to show their visions. When sending the bot my ideas for art, they sent things back almost instantly which was incredibly surprising to me. Another thing I realized was the lack of crontrol that I had over the final results presented to me. Sure, I could tell it a different prompt or tell it to try again but at the end of the day the AI gets to actually create the thing I want. Which made the process of making AI incredibly unpridictable for me. Working with AI requires lots of work and patience in order to try lots of different approaches, it's a used creative tool but it still lacks the abilty to replace human creativity.

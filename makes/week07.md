@@ -1,19 +1,16 @@
 # Week 7 – Mapping AI Worlds
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+[Open the map in Google My Maps](https://www.google.com/maps/d/u/0/edit?mid=1npvTmKyzY1LsBCRcgIvyUsmvCtePdd8&ll=7.598429150691793%2C0&z=2)
 
-## Process Notes
-How did you make this?
-What tools did you use?
-What decisions did you make?
+## Research Notes
+I found out a majority of the locations online through OpenAI’s own website. They have the locations of their current data center, data center that are currently under construction, and also planned ones. Sometimes it had precise locations of the data centers and often had information about the purpose of the centers, but more often than not the data centers had little to no information of what the actual purpose for it was. It even occasionally have misinformation of the actual location for the center. The hardest thing to find when filling out the map for me was what the purposes of the data centers.  They didn’t really have any information on the website and I mostly had to look online from other sources to find the purpose, which could lead to potential issues of misinformation where the info told to me from other sources could technically be wrong. Another issue I had was locating the places of training for AI outside of the US that weren’t data centers. As seen in the map I have the marker on random points in the country because there wasn’t really any information for the location of the training spots. What surprised me was, like you had mentioned in class before, how there were 0 data centers or anything close to silicon valley and how a lot of the future prospected data centers were being built or planned around major cities. The issue that comes with that is large tolls on the environment that data centers cause which can causes issues for the people living in the cities, requiring them to deal with electronic and water issues, or even worse things like rising prices in everything.
 
-## Reflection
-Respond to this week’s reflection prompt in 200–300 words.
+## Statement
+The argument that my map is making, is showing how these giant AI companies are able to put all of the insanely resource hungry data centers wherever they want. With the outcome of having them go wherever they want, it screws over the everyday person in which they have to deal with the backdrop of something that they didn’t even ask for and shows how most, if not all of the data center locations are always by giant cities. I think the business decision of that shows how they plan to keep creating more and more that will lead people to not be able to do anything about the rapid growth of artificial intelligence. While Open AI doesn’t distinctively own any specific mining spots for resources, they have to be getting it from somewhere, if I chose to label the locations it could maybe change the reason for the locations chosen, but it would also not change much. Since, if there are mines in areas around the cities, it’s still the cities who suffer against the data center. It connects to the idea of power and visibility when AI companies decide which information about their company they want under wraps and which they want shown to the public. Data centers now have such a negative view from the everyday people that, when told people might go and try to stop those centers. But it also gives them basically all control of what they want to do to the land and the land around them.
 
 ## Attribution & AI Use
-- Tools used:
-- AI prompts (summary):
-- What AI generated:
-- What you changed or decided:
+- Tools used: Google My Maps
+
+## Reflection
+Read the Week 7 reflection [Here](coursework.html?file=reflections%2Fweek07.md).
