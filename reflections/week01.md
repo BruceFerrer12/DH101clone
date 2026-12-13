@@ -1,7 +1,5 @@
-> **Markdown help:** See [markdown-guide.md](../pages/markdown-guide.md) for formatting tips and a reflection template.
-
 # Week 1 Reflection
 
-Reflect 1: What counts as "making" in the age of AI? What might be gained/losed when machines participate in making?
+## Reflect 1: What counts as "making" in the age of AI? What might be gained/losed when machines participate in making?
 
 When it comes to "Making" in the age of AI, I think it involves more than just creating something and having a complete product. It also involves the ideas, decisions, and effort that goes into creating something. That's what I think defines "Making". In Matt Ratto's view of critical making, he says that the process that goes into creating something is just as fundamental as the actual result. Making lets people learn exactly what they did to get to the product. When AI gets added into the equation there are both positive and negative effects. AI helps make creating more efficient and faster, while also bouncing ideas back and forth with the creator. Finally they give the creator tools to actually help create the product. The negative effects can have just as many drawbacks though. When creating the process involves trial and error, AI removes the ability to learn where they went wrong and how to fix it. Meaning if they do let the AI do the work then they lose the experience that allows them to replicate it. The reading also talks about how technology reflects the values and decisions of people who create things meaning it can't do things on their own. I think that AI is an incredibly helpful tool, but it shouldn't take away the human creativity and potential when it comes to "making" and instead should be used as a tool that helps people along with the process.

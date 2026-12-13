@@ -1,8 +1,6 @@
-> **Markdown help:** See [markdown-guide.md](../pages/markdown-guide.md) for formatting tips and a reflection template.
-
 # Week 11 Reflection
 
-Reflect 11: Who does the invisible work of AI, and who profits from it?
+## Reflect 11: Who does the invisible work of AI, and who profits from it?
 
 
 The invisibnle work that is behind the creation of AI is the workers who are often ignored and shunned to the shadows of large companies. When AI seems like it is automatic, it is really humans who are collecting the info, organize data, labeling images, checking results, and overall just training the system in general. Workers that are responisble for putting in and correcting the info so computers are correctly processing it. It takes tons of time but people don't always recognize how crucial of a step it is, with it being one of the most importatna steps taht there is. In the chapter is shows an example of the British government's early computer systems, where women worked thousands of hour to transer citizens' info to punch cards, but instead it was the technology that go most of the credit for the work. It also says that the system relfects the biases of people who design it with transgender citizens being treated as exeptions instead of being trated fairly. People with big names are showing off how they have developed these AI's and recieve all the money from doing so when it's really millions of people who are involved in the process, who revieve significantly less than the higher ups do.

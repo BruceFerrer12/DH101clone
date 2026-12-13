@@ -1,7 +1,5 @@
-> **Markdown help:** See [markdown-guide.md](../pages/markdown-guide.md) for formatting tips and a reflection template.
-
 # Week 10 Reflection
 
-Reflect 10: How does AI change our relationship to play, rules, and narrative?
+## Reflect 10: How does AI change our relationship to play, rules, and narrative?
 
 AI can chounge how our relationships to playing, rules, and narratives by giving more accesibility to game creation and allowing people more opportunities to create things. You no longer need advanced coding skills and years of experience, people now can use AI to help with writing it altogether. Which allows people to bring their ideas to life by creating games that share their own expereinces but are coded with AI's assistance. It can also halp developers quickly experiement the differnet mechanics and ways for a potentioal player might interact witha  game. But I think having limitations is still incredibly improtant since gicing a game structure will make the expeirence more meaningful to the player. In the chapter it explains that platforms like Bitsy use limitatiosn to help creativity instead of resticting people. AI can also influence the narrative by helping people with characters, dialogue, and different outcomes for a story. After all that, I still think that humans need to make the decisions abou the messages and emotions for the game. Ai can be a tool used for game making but it should only be used as a helpful tool that people can use when struggling.

@@ -1,6 +1,5 @@
-> **Markdown help:** See [markdown-guide.md](../pages/markdown-guide.md) for formatting tips and a reflection template.
 # Week 3 Reflection
 
-Reflect 3: What does “authenticity” mean when identity is co-constructed with AI?
+## Reflect 3: What does “authenticity” mean when identity is co-constructed with AI?
 
 When I think of authenticity, my definition is about being honest about who you are, even if technology is a way that you represent yourself. When AI is involved with creating an image, it is harder to determine whether the photo is real or if it's AI. Yet, when someone uses AI to edit a phot of themselves, I don't think it makes them any less authentic. Instead, it depends on how the person creates the final image, and if it is able to still represent themselves in a postive way, while still keeping true to themeselves. In the Crical Making Chapterm it talks about how image generators reflect online stereotypes and ideas foudn from their training. This means when AI creates an image, it might make it based on who they thing you are instead of you actually are. I was able to notice this in my first image. I generated myself with description. While it included some features of myself, it got a lot of things wrong and made it feel less like myself. The second image on the other hand, had my real photo, giving it more room to work with and something to go back to when stuck on facial features. Identity can be assissted with AI but it should never take over who we.

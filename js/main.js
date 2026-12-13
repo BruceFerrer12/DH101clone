@@ -500,60 +500,27 @@
     });
   }
 
-  // --- SIMPLE EMBEDDED MARKDOWN PARSER ---
-  function parseMarkdown(md) {
-    if (!md) return '<p>No content found.</p>';
-
-    let html = md
-      // Escape HTML entities to prevent injection
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      // Code blocks
-      .replace(/```([\s\S]*?)```/g, (match, code) => `<pre><code>${code.trim()}</code></pre>`)
-      // Inline code
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      // Headers
-      .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-      .replace(/^# (.*$)/gim, '<h1>$1</h1>')
-      // Blockquotes (accounting for escaped &gt;)
-      .replace(/^&gt; (.*$)/gim, '<blockquote>$1</blockquote>')
-      // Bold & Italic
-      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      // Links
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--neon-cyan);">$1</a>')
-      // Unordered lists
-      .replace(/^\s*-\s+(.*$)/gim, '<li>$1</li>')
-      // Paragraphs
-      .split('\n\n')
-      .map(paragraph => {
-        const p = paragraph.trim();
-        if (!p) return '';
-        if (p.startsWith('<h') || p.startsWith('<pre') || p.startsWith('<blockquote') || p.startsWith('<li>')) {
-          return p;
-        }
-        return `<p>${p.replace(/\n/g, '<br>')}</p>`;
-      })
-      .join('\n');
-
-    // Wrap loose <li> tags in <ul>
-    html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>');
-
-    return html;
-  }
-
   // Fallback map for local file:// protocol where fetch() may be blocked by browser CORS
   const LOCAL_FILE_FALLBACK = {
     'pages/about.md': '# About Me\n\nBruce // Digital Humanist & Creative Technologist.\n\nExploring computational pedagogy, AI ethics, and interactive cyberspace experiences.',
-    'pages/how-i-use-ai.md': '# How I Use AI\n\n## Principles\n- **Transparency**: Clear attribution of all machine-assisted outputs.\n- **Critical Inquiry**: Auditing LLM behavior, biases, and token representations.\n- **Human Augmentation**: Using AI as a creative interlocutor and coding companion.',
+    'pages/how-i-use-ai.md': `# How I Use AI
+
+My approach for using AI in the class was for assistance. Asside from assighnments that directly asked me to use AI, I typically used AI as a way to help me with finding research options, choosing from ideas for makes, and overall just being helpful to me. I wanted to have AI as an assistant rather than choosing to let it do all the work for me during my makes.
+
+I used many different AI's throughout the semester, Like ChatGPT in order to help with any make that required generating images. Google Gemini for help on making my game. And lastly Copilot for help on making my website possible. I wanted to try and use all the different AI's possible to see how different they were from each other.`,
     'pages/accessibility.md': '# Web Accessibility Protocol\n\nThis site conforms to WCAG 2.1 AA accessibility guidelines, supporting high-contrast reading, screen reader semantic landmarks, and full keyboard navigation.',
-    'pages/sustainability.md': '# Sustainability & Green Web Design\n\nMinimally bloated, client-side zero-build architecture. Lightweight scripts and CSS tokens ensure minimal server compute energy and rapid page delivery.',
+    'pages/sustainability.md': `# Sustainability & Ethics
+
+Reflect on environmental and ethical implications of AI.
+
+The environment and ethical implications of AI are incredibly difficult to discuss. Every day people use AI and it gives companies the idea that AI is something that needs to progress more and more. Because of that the negative effects of AI become worse and worse since water, electricity, and air quality continues to worsen because of data centers and the continuous development for AI. THe ethical implications have to deal things like plagirsm since a lot of people complete work with AI, and sinc ethe AI get thier references from other people work it tends to lead to complications of people stealing work indirectly using AI. Ultimately, AI has many benefists but also has a lot of drawbacks that are almost never answered about. I have also tried my best to stop myself from using AI as much as possible, knowing how significant one singluar usage could be to the enviornment, I feel really guilty about the amount of usage that comes from me. This course has been incredibly eye opening to me and allowed me to understand the issues and how to stop them.`,
     'pages/markdown-guide.md': '# Markdown Guide\n\nStandardized repository guidelines for course documentation, formatting, and reflection submission.',
     'makes/week01.md': '# Week 1 – Reverse Engineering\n\n## The Artifact\nReverse engineering analysis of machine-generated systems.\n\n## Process Notes\nExplored prompt architectures, attribution matrices, and generative limits.',
-    'reflections/week01.md': '# Week 1 Reflection\n\nReflect 1: What counts as "making" in the age of AI? What might be gained/lost when machines participate in making?'
+    'reflections/week01.md': `# Week 1 Reflection
+
+## Reflect 1: What counts as "making" in the age of AI? What might be gained/losed when machines participate in making?
+
+When it comes to "Making" in the age of AI, I think it involves more than just creating something and having a complete product. It also involves the ideas, decisions, and effort that goes into creating something. That's what I think defines "Making". In Matt Ratto's view of critical making, he says that the process that goes into creating something is just as fundamental as the actual result. Making lets people learn exactly what they did to get to the product. When AI gets added into the equation there are both positive and negative effects. AI helps make creating more efficient and faster, while also bouncing ideas back and forth with the creator. Finally they give the creator tools to actually help create the product. The negative effects can have just as many drawbacks though. When creating the process involves trial and error, AI removes the ability to learn where they went wrong and how to fix it. Meaning if they do let the AI do the work then they lose the experience that allows them to replicate it. The reading also talks about how technology reflects the values and decisions of people who create things meaning it can't do things on their own. I think that AI is an incredibly helpful tool, but it shouldn't take away the human creativity and potential when it comes to "making" and instead should be used as a tool that helps people along with the process.`
   };
 
   function openMarkdownModal(filePath, title) {
@@ -574,12 +541,12 @@
         return res.text();
       })
       .then(mdText => {
-        modalBody.innerHTML = parseMarkdown(mdText);
+        modalBody.innerHTML = window.parseArchiveMarkdown(mdText);
       })
       .catch(err => {
         console.warn('Fetch failed, using local cache fallback if available:', err);
         if (LOCAL_FILE_FALLBACK[filePath]) {
-          modalBody.innerHTML = parseMarkdown(LOCAL_FILE_FALLBACK[filePath]);
+          modalBody.innerHTML = window.parseArchiveMarkdown(LOCAL_FILE_FALLBACK[filePath]);
         } else {
           modalBody.innerHTML = `
             <div style="border-left: 3px solid var(--neon-pink); padding: 15px; background: rgba(255,0,85,0.08);">
