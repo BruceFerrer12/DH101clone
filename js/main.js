@@ -191,7 +191,6 @@
     const emailEl = document.getElementById('dossier-email');
     const githubEl = document.getElementById('dossier-github');
     const linkedinEl = document.getElementById('dossier-linkedin');
-    const locationEl = document.getElementById('dossier-location');
 
     if (nameEl) nameEl.innerHTML = `${data.profile.name} <span>// CV</span>`;
     if (titleEl) titleEl.textContent = data.profile.title;
@@ -207,10 +206,6 @@
     if (linkedinEl) {
       linkedinEl.href = data.profile.linkedin;
     }
-    if (locationEl) {
-      locationEl.textContent = data.profile.location;
-    }
-
     // Timeline (Experience)
     const timelineContainer = document.getElementById('timeline-container');
     if (timelineContainer && data.experience) {

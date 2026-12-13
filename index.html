@@ -51,7 +51,6 @@
       <a href="#" class="hud-brand">
         <div class="hud-logo-icon">B</div>
         <div class="hud-brand-text">BRUCE <span>// DH101</span></div>
-        <span class="hud-badge-tag">NET_NODE: 0x88</span>
       </a>
 
       <!-- Navigation Tabs -->
@@ -96,8 +95,8 @@
               <a id="dossier-email" href="mailto:ferrer_b1@denison.edu">ferrer_b1@denison.edu</a>
             </div>
             <div class="coord-item">
-              <span>⌖</span>
-              <span id="dossier-location">Cyberspace // DH101 Node</span>
+              <span aria-hidden="true">↗</span>
+              <a id="dossier-github" href="https://github.com/eumenes78/DH101" target="_blank" rel="noopener">GitHub: eumenes78</a>
             </div>
           </div>
           <nav class="home-skip-links" aria-label="Skip to weekly coursework">
@@ -137,7 +136,7 @@
         <section class="home-week-slider" id="home-reflections" data-week-slider="reflection" aria-labelledby="home-reflections-title">
           <div class="home-week-slider-heading">
             <span class="home-week-slider-count">13 ENTRIES // WEEKS 01–13</span>
-            <h3 id="home-reflections-title">REFLECTIONS</h3>
+            <h2 id="home-reflections-title">REFLECTIONS</h2>
           </div>
           <div class="home-week-slider-control">
             <input id="home-reflections-range" class="home-week-slider-range" type="range" min="0" max="12" step="1" value="0" aria-label="Select a weekly reflection">
@@ -145,26 +144,10 @@
           </div>
           <div class="home-week-preview" aria-live="polite"></div>
         </section>
-        <button type="button" class="home-feature-card" data-home-page-file="pages/accessibility.md" data-home-page-title="Accessibility Protocol">
-          <span class="home-feature-copy">
-            <span class="home-feature-eyebrow">// INCLUSION // PAGE</span>
-            <span class="home-feature-title">ACCESSIBILITY</span>
-            <span class="home-feature-description">Universal Design Commitment</span>
-          </span>
-          <span class="home-feature-action">OPEN ACCESSIBILITY <span aria-hidden="true">↗</span></span>
-        </button>
-        <button type="button" class="home-feature-card" data-home-page-file="pages/sustainability.md" data-home-page-title="Sustainability">
-          <span class="home-feature-copy">
-            <span class="home-feature-eyebrow">// SUSTAINABILITY // PAGE</span>
-            <span class="home-feature-title">SUSTAINABILITY</span>
-            <span class="home-feature-description">Green Computing Principles</span>
-          </span>
-          <span class="home-feature-action">OPEN SUSTAINABILITY <span aria-hidden="true">↗</span></span>
-        </button>
         <section class="home-week-slider" id="home-makes" data-week-slider="make" aria-labelledby="home-makes-title">
           <div class="home-week-slider-heading">
             <span class="home-week-slider-count">12 ENTRIES // WEEK 02 SKIPPED</span>
-            <h3 id="home-makes-title">WEEKLY MAKES</h3>
+            <h2 id="home-makes-title">WEEKLY MAKES</h2>
           </div>
           <div class="home-week-slider-control">
             <input id="home-makes-range" class="home-week-slider-range" type="range" min="0" max="11" step="1" value="0" aria-label="Select a weekly make">
@@ -173,6 +156,22 @@
           <div class="home-week-preview" aria-live="polite"></div>
         </section>
       </div>
+      <button type="button" class="home-feature-card" data-home-page-file="pages/accessibility.md" data-home-page-title="Accessibility Protocol">
+        <span class="home-feature-copy">
+          <span class="home-feature-eyebrow">// INCLUSION // PAGE</span>
+          <span class="home-feature-title">ACCESSIBILITY</span>
+          <span class="home-feature-description">Universal Design Commitment</span>
+        </span>
+        <span class="home-feature-action">OPEN ACCESSIBILITY <span aria-hidden="true">↗</span></span>
+      </button>
+      <button type="button" class="home-feature-card" data-home-page-file="pages/sustainability.md" data-home-page-title="Sustainability">
+        <span class="home-feature-copy">
+          <span class="home-feature-eyebrow">// SUSTAINABILITY // PAGE</span>
+          <span class="home-feature-title">SUSTAINABILITY</span>
+          <span class="home-feature-description">Green Computing Principles</span>
+        </span>
+        <span class="home-feature-action">OPEN SUSTAINABILITY <span aria-hidden="true">↗</span></span>
+      </button>
     </section>
 
     <!-- ====================================================================
@@ -293,6 +292,7 @@ Type <span style="color:var(--neon-yellow); font-weight:bold;">help</span> for a
         </div>
         <div class="terminal-input-row">
           <span class="terminal-prompt">user@dh101:~$</span>
+          <label class="sr-only" for="term-input">Terminal command</label>
           <input type="text" id="term-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help' and press Enter...">
         </div>
       </div>
@@ -321,12 +321,6 @@ Type <span style="color:var(--neon-yellow); font-weight:bold;">help</span> for a
     <div class="footer-inner">
       <div>
         <span>BRUCE // DH101 PORTFOLIO & RESUME DOSSIER</span> &bull; <span>CYBERPUNK HUD INTERFACE</span>
-      </div>
-      <div class="footer-links">
-        <a href="#resume" onclick="document.querySelector('.nav-link[data-target=\'resume-view\']').click();">Resume</a>
-        <a href="#coursework" onclick="document.querySelector('.nav-link[data-target=\'coursework-view\']').click();">Coursework</a>
-        <a href="#terminal" onclick="document.querySelector('.nav-link[data-target=\'terminal-view\']').click();">Terminal</a>
-        <a href="https://github.com/eumenes78/DH101" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
