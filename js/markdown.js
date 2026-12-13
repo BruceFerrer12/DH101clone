@@ -24,7 +24,11 @@
       .replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>')
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--neon-cyan);">$1</a>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
+        const opensInNewTab = /^(?:https?:)?\/\//i.test(href) || /^(?:mailto|tel):/i.test(href);
+        const target = opensInNewTab ? ' target="_blank" rel="noopener"' : '';
+        return `<a href="${href}"${target} style="color:var(--neon-cyan);">${label}</a>`;
+      })
       .replace(/^\s*-\s+(.*$)/gim, '<li>$1</li>')
       .split('\n\n')
       .map(paragraph => {

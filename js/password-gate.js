@@ -21,11 +21,10 @@
   ]);
   let failedAttempts = 0;
 
-  const accessGranted = localStorage.getItem('dh101SiteAccess') === 'granted'
-    || sessionStorage.getItem('dh101SiteAccess') === 'granted';
+  localStorage.removeItem('dh101SiteAccess');
+  const accessGranted = sessionStorage.getItem('dh101SiteAccess') === 'granted';
 
   if (accessGranted) {
-    localStorage.setItem('dh101SiteAccess', 'granted');
     passwordGate.hidden = true;
     siteContent.hidden = false;
     return;
@@ -51,7 +50,7 @@
       return;
     }
 
-    localStorage.setItem('dh101SiteAccess', 'granted');
+    sessionStorage.setItem('dh101SiteAccess', 'granted');
     passwordError.textContent = '';
     passwordInput.removeAttribute('aria-invalid');
     passwordGate.hidden = true;
