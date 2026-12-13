@@ -31,7 +31,11 @@
           >
           <button class="password-gate-button" type="submit">ENTER</button>
         </div>
-        <p id="password-hint" class="password-gate-hint">Hint: The focus of our class this entire semester.</p>
+        <div class="password-gate-hint-row">
+          <p id="password-hint" class="password-gate-hint">Hint: The focus of our class this entire semester.</p>
+          <button id="password-reveal-answer" class="password-reveal-answer" type="button" aria-controls="password-revealed-answer" hidden>Reveal Answer?</button>
+          <span id="password-revealed-answer" class="password-revealed-answer" role="status" aria-live="polite" hidden></span>
+        </div>
         <p id="password-error" class="password-gate-error" role="status" aria-live="polite"></p>
       </form>
     </div>

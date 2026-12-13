@@ -166,9 +166,44 @@ body {
 }
 
 .password-gate-hint {
-  margin-top: 12px;
   color: var(--text-muted);
   font-size: 14px;
+}
+
+.password-gate-hint-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.password-reveal-answer {
+  padding: 3px 8px;
+  border: 1px solid var(--neon-yellow);
+  background: rgba(252, 238, 10, 0.08);
+  color: var(--neon-yellow);
+  cursor: pointer;
+  font: 11px var(--font-mono);
+}
+
+.password-reveal-answer:hover,
+.password-reveal-answer:focus-visible {
+  background: var(--neon-yellow);
+  color: var(--bg-void);
+  outline: none;
+}
+
+.password-revealed-answer {
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.password-reveal-answer[hidden],
+.password-revealed-answer[hidden] {
+  display: none;
 }
 
 .password-gate-error {
